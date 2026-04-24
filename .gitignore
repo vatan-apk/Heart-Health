@@ -1,0 +1,21 @@
+# node modules
+node_modules/
+
+# env files (VERY IMPORTANT)
+.env
+frontend/.env
+backend/.env
+
+# build folders
+dist/
+build/
+
+# logs
+*.log
+
+# system files
+.DS_Store
+Thumbs.db
+
+# vercel
+.vercel
