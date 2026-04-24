@@ -41,9 +41,9 @@ export default function Dashboard() {
   const token = localStorage.getItem("token");
 
   useEffect(() => { fetchData(); }, []);
-
+const api = "https://heart-health-0cyg.onrender.com";
   const fetchData = async () => {
-    const res = await axios.get("http://localhost:5000/api/health/mydata", {
+    const res = await axios.get(`${api}/api/health/mydata`, {
       headers: { Authorization: token },
     });
     setData(res.data);
@@ -55,7 +55,7 @@ export default function Dashboard() {
       alert("Please answer all the questions before proceeding.");
       return;
     }
-    await axios.post("http://localhost:5000/api/health/add", form, {
+    await axios.post(`${api}/api/health/add`, form, {
       headers: { Authorization: token },
     });
     setForm(defaultForm);
@@ -63,7 +63,7 @@ export default function Dashboard() {
   };
 
   const deleteData = async (id) => {
-    await axios.delete(`http://localhost:5000/api/health/${id}`);
+    await axios.delete(`${api}/api/health/${id}`);
     fetchData();
   };
 
@@ -74,7 +74,7 @@ const latest = [...data].sort(
     if (!latest) return alert("Please enter some basic information first.");
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/ai/advice", latest);
+      const res = await axios.post(`{api}/api/ai/advice`, latest);
       setAdvice(res.data.advice);
     } catch {
       alert("We couldn’t generate advice. Please try again");
